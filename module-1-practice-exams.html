@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCS UK GDPR Practice Exams: Module 1 (v3.9)</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6878; --line:#d5dde5; --navy:#0b3d5c; --teal:#1f7a8c; --good:#2e7d4f; --goodbg:#e6f4ec; --bad:#b03a2e; --badbg:#fbeae8; --bg:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { background:var(--navy); color:#fff; padding:20px 24px; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; color:#cfe3ec; font-size:14px; }
+  main { max-width:820px; margin:0 auto; padding:20px 16px 48px; }
+  .exams { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:18px; }
+  .exam-btn { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; text-align:left; cursor:pointer; font:inherit; color:var(--ink); }
+  .exam-btn.active { border-color:var(--teal); box-shadow:0 0 0 2px rgba(31,122,140,.2); }
+  .exam-btn .n { font-weight:600; color:var(--navy); }
+  .exam-btn .s { font-size:12px; color:var(--muted); }
+  .progress { height:8px; background:var(--line); border-radius:4px; overflow:hidden; margin:6px 0 16px; }
+  .progress > div { height:100%; background:var(--teal); width:0; transition:width .3s; }
+  .meta { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-top:10px; }
+  .qnum { font-size:12px; color:var(--teal); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .qtext { font-size:17px; margin:8px 0 14px; font-weight:500; }
+  .opt { display:block; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin-bottom:8px; cursor:pointer; font:inherit; color:var(--ink); }
+  .opt:hover:not(:disabled) { border-color:var(--teal); background:#f2fafb; }
+  .opt:disabled { cursor:default; }
+  .opt.correct { border-color:var(--good); background:var(--goodbg); }
+  .opt.wrong { border-color:var(--bad); background:var(--badbg); }
+  .feedback { margin-top:12px; padding:12px 14px; border-radius:8px; font-size:14px; }
+  .feedback.ok { background:var(--goodbg); }
+  .feedback.no { background:var(--badbg); }
+  .nav { display:flex; justify-content:space-between; gap:10px; margin-top:16px; }
+  button.primary, button.secondary { font:inherit; border-radius:8px; padding:10px 18px; cursor:pointer; border:1px solid var(--teal); }
+  button.primary { background:var(--teal); color:#fff; }
+  button.primary:disabled { background:#9fc9d1; border-color:#9fc9d1; cursor:default; }
+  button.secondary { background:#fff; color:var(--teal); }
+  button.secondary:disabled { opacity:.4; cursor:default; }
+  .result h2 { margin:0 0 6px; color:var(--navy); }
+  .big { font-size:40px; font-weight:700; color:var(--navy); }
+  .review li { margin-bottom:10px; font-size:14px; }
+  .review .tag { font-weight:600; }
+  .review .tag.ok { color:var(--good); }
+  .review .tag.no { color:var(--bad); }
+  .note { font-size:12px; color:var(--muted); margin-top:18px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BCS UK GDPR Practice Exams: Module 1</h1>
+  <p>Introduction to the History of Data Protection in the UK (6%). Five exams of ten questions each, 50 in total. Aligned to syllabus v3.9.</p>
+</header>
+<main>
+  <div class="exams" id="examButtons"></div>
+
+  <div id="quiz">
+    <div class="meta"><span id="examLabel"></span><span id="counter"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <div class="nav">
+        <button class="secondary" id="prev">Previous</button>
+        <button class="primary" id="next" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="card result hidden"></div>
+
+  <p class="note">Answers are checked as you go. Your progress is held in this page only and resets when you reload. Check the current BCS syllabus and statutory text before relying on any answer.</p>
+</main>
+
+<script>
+const EXAMS = [
+ {
+  "title": "Exam 1: Foundations and the 1984 Act",
+  "questions": [
+   {
+    "q": "Article 8 of the European Convention on Human Rights protects:",
+    "o": [
+     "The right to vote",
+     "The right to respect for private and family life, home and correspondence",
+     "Freedom of expression",
+     "The right to property"
+    ],
+    "a": 1,
+    "e": "Article 8 is the privacy foundation. It is a human rights right, not a data protection statute."
+   },
+   {
+    "q": "Which was the first UK statute on data protection?",
+    "o": [
+     "Data Protection Act 1984",
+     "Freedom of Information Act 2000",
+     "Data Protection Act 2018",
+     "Data Protection Act 1998"
+    ],
+    "a": 0,
+    "e": "The DPA 1984 was the first UK data protection statute."
+   },
+   {
+    "q": "Council of Europe Convention 108 (1981) was:",
+    "o": [
+     "The first binding international data protection treaty",
+     "A UK statute",
+     "A judgment of the Court of Justice of the EU",
+     "An EU Regulation"
+    ],
+    "a": 0,
+    "e": "Convention 108 was the first legally binding international instrument on automated processing of personal data."
+   },
+   {
+    "q": "The Data Protection Act 1984 applied to:",
+    "o": [
+     "Financial data only",
+     "Automated (computerised) data only",
+     "All paper records",
+     "Public bodies only"
+    ],
+    "a": 1,
+    "e": "The 1984 Act covered only data processed automatically. Manual files were excluded."
+   },
+   {
+    "q": "Under the DPA 1984, the regulator was called:",
+    "o": [
+     "Information Commissioner",
+     "Data Protection Ombudsman",
+     "ICO",
+     "Data Protection Registrar"
+    ],
+    "a": 3,
+    "e": "The Data Protection Registrar ran the registration system. Under the 1998 Act it became the Data Protection Commissioner, and in 2001 the Information Commissioner."
+   },
+   {
+    "q": "Under the DPA 1984, processing without registration was:",
+    "o": [
+     "Only a civil matter",
+     "Only a breach of contract",
+     "A criminal offence",
+     "Permitted on payment of a fee"
+    ],
+    "a": 2,
+    "e": "Unregistered processing was a criminal offence under the 1984 Act's registration model."
+   },
+   {
+    "q": "How many data protection principles did the DPA 1984 contain?",
+    "o": [
+     "8",
+     "5",
+     "6",
+     "10"
+    ],
+    "a": 0,
+    "e": "The 1984 Act had eight principles in Schedule 1."
+   },
+   {
+    "q": "Why was the DPA 1984 passed?",
+    "o": [
+     "To replace the Human Rights Act",
+     "To create the Freedom of Information regime",
+     "To ratify Convention 108, which required domestic law",
+     "To join the EU"
+    ],
+    "a": 2,
+    "e": "The UK could not ratify Convention 108 without domestic legislation."
+   },
+   {
+    "q": "The regulator under the DPA 1984 could:",
+    "o": [
+     "Impose fines of up to £500,000",
+     "Only refer cases to the courts",
+     "Do nothing",
+     "Issue enforcement notices but could not impose fines"
+    ],
+    "a": 3,
+    "e": "Enforcement notices were available. Fining powers came later, through the 2008 Act's penalties from 2010."
+   },
+   {
+    "q": "Under the DPA 1984, subject access was typically:",
+    "o": [
+     "Free, within 28 days",
+     "Available within 40 days on payment of a fee",
+     "Within one month, free",
+     "Within 90 days, free"
+    ],
+    "a": 1,
+    "e": "The 1984 Act allowed 40 days for a response, with a fee."
+   }
+  ]
+ },
+ {
+  "title": "Exam 2: The Directive and the DPA 1998",
+  "questions": [
+   {
+    "q": "EU Data Protection Directive 95/46/EC was adopted in:",
+    "o": [
+     "2016",
+     "2003",
+     "1995",
+     "1981"
+    ],
+    "a": 2,
+    "e": "The Directive was adopted in 1995 and implementation was required by 1998."
+   },
+   {
+    "q": "How does a Directive differ from a Regulation?",
+    "o": [
+     "They are identical",
+     "A Directive must be implemented through national law; a Regulation applies directly",
+     "Regulations apply only in the UK",
+     "A Directive applies directly without national law"
+    ],
+    "a": 1,
+    "e": "Directives set outcomes that member states must implement. Regulations apply directly."
+   },
+   {
+    "q": "The Data Protection Act 1998 came into force on:",
+    "o": [
+     "1 March 2000",
+     "1 January 2021",
+     "July 1998",
+     "25 May 2018"
+    ],
+    "a": 0,
+    "e": "The 1998 Act received Royal Assent in July 1998 and came into force on 1 March 2000."
+   },
+   {
+    "q": "The DPA 1998 extended coverage to:",
+    "o": [
+     "Public records only",
+     "Structured manual filing systems",
+     "Social media platforms",
+     "Telephone calls"
+    ],
+    "a": 1,
+    "e": "Structured manual filing systems were brought in, subject to the 'relevant filing system' definition."
+   },
+   {
+    "q": "Which is NOT one of the DPA 1998 principles?",
+    "o": [
+     "Appropriate security",
+     "Fair and lawful processing",
+     "Accountability",
+     "Adequate, relevant and not excessive"
+    ],
+    "a": 2,
+    "e": "Accountability as an express principle belongs to the UK GDPR (Article 5(2))."
+   },
+   {
+    "q": "The eighth principle of the DPA 1998 concerns:",
+    "o": [
+     "Accuracy",
+     "No transfer outside the EEA without adequate protection",
+     "Subject access",
+     "Security"
+    ],
+    "a": 1,
+    "e": "Security was the seventh principle; the eighth restricted international transfers."
+   },
+   {
+    "q": "The maximum civil monetary penalty under the DPA 1998 was:",
+    "o": [
+     "4% of worldwide turnover",
+     "£10,000",
+     "£17.5 million",
+     "£500,000"
+    ],
+    "a": 3,
+    "e": "Civil monetary penalties of up to £500,000 became available in April 2010."
+   },
+   {
+    "q": "Which of the following was 'sensitive personal data' under the DPA 1998?",
+    "o": [
+     "Health, political opinions, religion and trade union membership",
+     "Email addresses",
+     "IP addresses",
+     "Postcodes"
+    ],
+    "a": 0,
+    "e": "Sensitive personal data included health, political opinions, religion and trade union membership. Most of it became special category data under the GDPR. Criminal offence data now has its own rule in Article 10."
+   },
+   {
+    "q": "The Data Protection Commissioner was renamed the Information Commissioner in:",
+    "o": [
+     "1984",
+     "2018",
+     "1998",
+     "2001"
+    ],
+    "a": 3,
+    "e": "The rename came in 2001, when the regulator also took on Freedom of Information. In September 2026 the Information Commission took over."
+   },
+   {
+    "q": "What replaced the 1984 Act's registration system under the DPA 1998?",
+    "o": [
+     "Notification to the Commissioner",
+     "Consent from every individual",
+     "Certification by an approved body",
+     "Accountability under Article 5(2)"
+    ],
+    "a": 0,
+    "e": "Notification was a simpler, fee-based system. The GDPR later replaced it with accountability."
+   }
+  ]
+ },
+ {
+  "title": "Exam 3: Parallel regimes and case law",
+  "questions": [
+   {
+    "q": "Article 8 became enforceable in UK courts through the Human Rights Act 1998 from:",
+    "o": [
+     "2003",
+     "2 October 2000",
+     "2018",
+     "1998"
+    ],
+    "a": 1,
+    "e": "The HRA 1998 came into force on 2 October 2000."
+   },
+   {
+    "q": "PECR 2003 implements which EU instrument?",
+    "o": [
+     "The GDPR",
+     "Directive 95/46/EC",
+     "Regulation (EU) 2016/679",
+     "Directive 2002/58/EC"
+    ],
+    "a": 3,
+    "e": "PECR implements the e-Privacy Directive, 2002/58/EC."
+   },
+   {
+    "q": "Under PECR, email marketing to individuals generally requires:",
+    "o": [
+     "Prior consent, subject to the soft opt-in exception",
+     "An opt-out only",
+     "Nothing",
+     "Registration with the regulator"
+    ],
+    "a": 0,
+    "e": "Prior consent is the general rule for individual subscribers, with the soft opt-in as an exception."
+   },
+   {
+    "q": "The Freedom of Information Act 2000 was fully in force from:",
+    "o": [
+     "2018",
+     "2005",
+     "2003",
+     "2000"
+    ],
+    "a": 1,
+    "e": "FOIA was fully in force from 1 January 2005."
+   },
+   {
+    "q": "In Durant v FSA (2003), the Court of Appeal held that personal data is:",
+    "o": [
+     "Information that is biographically significant and focused on the individual",
+     "Any information linked to a person",
+     "Only financial data",
+     "Data stored on computers only"
+    ],
+    "a": 0,
+    "e": "Durant narrowed the definition of personal data."
+   },
+   {
+    "q": "Lindqvist (2003) established that:",
+    "o": [
+     "Putting personal data on a website is processing",
+     "Safe Harbour is invalid",
+     "Misuse of private information is actionable",
+     "Search results can be delisted"
+    ],
+    "a": 0,
+    "e": "The CJEU held that publishing personal data on a website is processing."
+   },
+   {
+    "q": "Campbell v MGN (2004) is significant because it:",
+    "o": [
+     "Set a data breach fine",
+     "Dealt with international transfers",
+     "Recognised misuse of private information as actionable",
+     "Created the right to erasure"
+    ],
+    "a": 2,
+    "e": "The House of Lords recognised misuse of private information as a cause of action."
+   },
+   {
+    "q": "Google Spain (2014) held that:",
+    "o": [
+     "Safe Harbour was valid",
+     "Search engines are controllers and individuals can request delisting",
+     "A DPO is always required",
+     "Breaches must be reported in 72 hours"
+    ],
+    "a": 1,
+    "e": "Google Spain developed the right to be forgotten, later Article 17 of the GDPR."
+   },
+   {
+    "q": "Vidal-Hall v Google (2015) held that:",
+    "o": [
+     "Fines must be 4% of turnover",
+     "Children cannot consent",
+     "Compensation for distress is available under DPA 1998 s.13 without financial loss",
+     "DPOs are required"
+    ],
+    "a": 2,
+    "e": "The Court of Appeal allowed compensation for distress without pecuniary loss."
+   },
+   {
+    "q": "Schrems I (2015) invalidated:",
+    "o": [
+     "Standard contractual clauses",
+     "Privacy Shield",
+     "UK adequacy",
+     "Safe Harbour"
+    ],
+    "a": 3,
+    "e": "Safe Harbour was invalidated in Schrems I. Privacy Shield was invalidated in Schrems II."
+   }
+  ]
+ },
+ {
+  "title": "Exam 4: The GDPR, the DPA 2018 and Brexit",
+  "questions": [
+   {
+    "q": "The GDPR (Regulation (EU) 2016/679) was adopted on:",
+    "o": [
+     "25 May 2018",
+     "27 April 2016",
+     "1 January 2021",
+     "24 October 1995"
+    ],
+    "a": 1,
+    "e": "The GDPR was adopted on 27 April 2016 and applied from 25 May 2018."
+   },
+   {
+    "q": "The GDPR began to apply on:",
+    "o": [
+     "27 April 2016",
+     "23 May 2018",
+     "31 December 2020",
+     "25 May 2018"
+    ],
+    "a": 3,
+    "e": "Application began on 25 May 2018."
+   },
+   {
+    "q": "Under the GDPR, the accountability principle replaced which earlier system in UK law?",
+    "o": [
+     "Registration under the DPA 1984",
+     "Certification by the EU",
+     "Notification under the DPA 1998",
+     "Licensing by the Home Office"
+    ],
+    "a": 2,
+    "e": "Registration belonged to the 1984 Act and was replaced by notification in the 1998 Act. The GDPR replaced notification with a duty to demonstrate compliance."
+   },
+   {
+    "q": "The DPA 2018 received Royal Assent on:",
+    "o": [
+     "1 January 2021",
+     "31 January 2020",
+     "23 May 2018",
+     "25 May 2018"
+    ],
+    "a": 2,
+    "e": "The DPA 2018 received Royal Assent on 23 May 2018."
+   },
+   {
+    "q": "Part 3 of the DPA 2018 covers:",
+    "o": [
+     "Electronic marketing",
+     "Law enforcement processing (Directive 2016/680)",
+     "Intelligence services",
+     "General processing"
+    ],
+    "a": 1,
+    "e": "Part 3 implements the Law Enforcement Directive, 2016/680."
+   },
+   {
+    "q": "How many principles does Article 5 UK GDPR contain, including accountability?",
+    "o": [
+     "Six, plus accountability",
+     "Ten, including accountability",
+     "Four, including accountability",
+     "Eight, plus accountability"
+    ],
+    "a": 0,
+    "e": "Article 5 has six data protection principles plus accountability under Article 5(2)."
+   },
+   {
+    "q": "The European Union (Withdrawal) Act 2018 did what for EU law?",
+    "o": [
+     "Abolished the ICO",
+     "Repealed the DPA 2018",
+     "Created FOIA",
+     "Converted EU law into retained UK law"
+    ],
+    "a": 3,
+    "e": "The Act converted EU law into retained UK law. Since 2024 this has been called \"assimilated law\"."
+   },
+   {
+    "q": "The UK GDPR was created mainly by which step?",
+    "o": [
+     "Signing a new treaty with the Council of Europe",
+     "Keeping the EU GDPR in UK law and adapting it after Brexit",
+     "Copying the Data (Use and Access) Act 2025 into the DPA 2018",
+     "Rewriting the Data Protection Act 1998 from the beginning"
+    ],
+    "a": 1,
+    "e": "The EU (Withdrawal) Act 2018 kept EU law in the UK, and regulations made in 2019 adapted it."
+   },
+   {
+    "q": "When did the UK GDPR take effect?",
+    "o": [
+     "1 January 2021",
+     "31 December 2020",
+     "25 May 2018",
+     "23 May 2018"
+    ],
+    "a": 0,
+    "e": "The UK GDPR applies from 1 January 2021, after the transition period ended."
+   },
+   {
+    "q": "The EU first adopted adequacy decisions for the UK in June 2021. What is their position now?",
+    "o": [
+     "They were renewed in December 2025 and run to December 2031",
+     "They expired in June 2025 and were not replaced",
+     "They became permanent on 1 January 2026",
+     "They were cancelled when the DUAA became law"
+    ],
+    "a": 0,
+    "e": "The renewed decisions let personal data flow from the EU to the UK until 27 December 2031, unless they are extended or withdrawn earlier."
+   }
+  ]
+ },
+ {
+  "title": "Exam 5: The DUAA, divergence and territorial scope",
+  "questions": [
+   {
+    "q": "The Data (Use and Access) Act 2025 is best described as:",
+    "o": [
+     "A new data protection code that replaces the UK GDPR",
+     "A repeal of the Human Rights Act 1998",
+     "An Act that amends the UK GDPR, the DPA 2018 and PECR",
+     "An EU directive that the UK has implemented"
+    ],
+    "a": 2,
+    "e": "It changes the existing laws and replaces none of them."
+   },
+   {
+    "q": "When did the main data protection changes in the DUAA take effect?",
+    "o": [
+     "19 June 2025",
+     "5 February 2026",
+     "25 May 2018",
+     "1 January 2021"
+    ],
+    "a": 1,
+    "e": "Royal Assent was on 19 June 2025. The main changes started on 5 February 2026, and the complaints duty on 19 June 2026."
+   },
+   {
+    "q": "Which part of the DUAA contains the data protection and privacy reforms?",
+    "o": [
+     "Part 5",
+     "Part 1",
+     "Part 8",
+     "Part 2"
+    ],
+    "a": 0,
+    "e": "The v3.9 syllabus asks about the impact of the Part 5 reforms on UK GDPR obligations."
+   },
+   {
+    "q": "Which new lawful basis did the DUAA add to the UK GDPR?",
+    "o": [
+     "Implied consent",
+     "Commercial necessity",
+     "Public benefit",
+     "Recognised legitimate interests"
+    ],
+    "a": 3,
+    "e": "Article 6(1)(ea) covers purposes listed in Annex 1, such as safeguarding and preventing crime. No balancing test is needed."
+   },
+   {
+    "q": "What did the DUAA NOT change?",
+    "o": [
+     "The core data protection principles still apply",
+     "The rules on automated decisions",
+     "The test for approving transfers",
+     "The structure of the regulator"
+    ],
+    "a": 0,
+    "e": "Automated decisions, the regulator and transfers were all reformed. The principles stay in force, although purpose limitation was clarified."
+   },
+   {
+    "q": "Which statement about UK and EU data protection law is correct?",
+    "o": [
+     "They must stay identical under the Brexit agreement",
+     "The UK GDPR applies in the EU as well",
+     "EU law still overrides the UK GDPR",
+     "They are separate regimes that can develop differently"
+    ],
+    "a": 3,
+    "e": "The two texts were almost identical on 1 January 2021. The DUAA has since increased the divergence."
+   },
+   {
+    "q": "What replaced the Information Commissioner's Office on 30 September 2026?",
+    "o": [
+     "The Data Protection Registrar",
+     "The Information Commission",
+     "The European Data Protection Board",
+     "The Digital Markets Unit"
+    ],
+    "a": 1,
+    "e": "The new body is run by a board. It is still known as the ICO."
+   },
+   {
+    "q": "A UK company processes its UK customers' data on servers in Singapore. Which statement is correct?",
+    "o": [
+     "The UK GDPR applies, because the company is established in the UK",
+     "Only the law of Singapore applies",
+     "The UK GDPR does not apply, because the servers are abroad",
+     "The UK GDPR applies only to paper copies kept in the UK"
+    ],
+    "a": 0,
+    "e": "Article 3(1) applies to a UK establishment, wherever the processing takes place."
+   },
+   {
+    "q": "A shop in Japan has no UK office. It offers goods to people in the UK through a website aimed at them. Does the UK GDPR apply?",
+    "o": [
+     "Only if its customers are British citizens",
+     "Yes, because it targets people in the UK",
+     "No, because it has no UK office",
+     "Only if the ICO has given it a licence"
+    ],
+    "a": 1,
+    "e": "Article 3(2) covers offering goods or services to people in the UK, or monitoring their behaviour here."
+   },
+   {
+    "q": "A UK retailer also sells to customers in France through a website aimed at them. Which law may it need to follow?",
+    "o": [
+     "Neither, because of the EU adequacy decisions",
+     "Only the EU GDPR",
+     "Both the UK GDPR and the EU GDPR",
+     "Only the UK GDPR"
+    ],
+    "a": 2,
+    "e": "The UK GDPR applies because the retailer is in the UK. The EU GDPR can apply because it targets people in the EU."
+   }
+  ]
+ }
+];
+
+let examIdx = 0, qIdx = 0, answers = [];
+const $ = id => document.getElementById(id);
+
+function renderButtons() {
+  $("examButtons").innerHTML = EXAMS.map((ex, i) =>
+    `<button class="exam-btn ${i===examIdx?'active':''}" data-i="${i}"><div class="n">Exam ${i+1}</div><div class="s">${ex.title.replace(/^Exam \d+: /,'')}</div></button>`
+  ).join("");
+  document.querySelectorAll(".exam-btn").forEach(b => b.onclick = () => startExam(+b.dataset.i));
+}
+
+function startExam(i) {
+  examIdx = i; qIdx = 0; answers = new Array(EXAMS[i].questions.length).fill(null);
+  $("result").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  renderButtons(); renderQ();
+}
+
+function renderQ() {
+  const ex = EXAMS[examIdx], q = ex.questions[qIdx], ans = answers[qIdx];
+  const total = ex.questions.length;
+  $("examLabel").textContent = ex.title;
+  $("counter").textContent = `Question ${qIdx+1} of ${total}`;
+  $("bar").style.width = `${(qIdx/total)*100}%`;
+  $("qnum").textContent = `Question ${qIdx+1}`;
+  $("qtext").textContent = q.q;
+  $("opts").innerHTML = q.o.map((t, i) => {
+    let cls = "opt";
+    if (ans !== null) {
+      if (i === q.a) cls += " correct";
+      else if (i === ans.picked) cls += " wrong";
+    }
+    return `<button class="${cls}" data-i="${i}" ${ans!==null?'disabled':''}>${String.fromCharCode(65+i)}. ${t}</button>`;
+  }).join("");
+  document.querySelectorAll("#opts .opt").forEach(b => b.onclick = () => pick(+b.dataset.i));
+  const fb = $("feedback");
+  if (ans !== null) {
+    fb.className = "feedback " + (ans.correct ? "ok" : "no");
+    fb.innerHTML = `<strong>${ans.correct ? "Correct." : "Not quite."}</strong> ${q.e}`;
+    fb.classList.remove("hidden");
+  } else fb.classList.add("hidden");
+  $("prev").disabled = qIdx === 0;
+  $("next").disabled = ans === null;
+  $("next").textContent = qIdx === total-1 ? "See results" : "Next";
+}
+
+function pick(i) {
+  if (answers[qIdx] !== null) return;
+  const q = EXAMS[examIdx].questions[qIdx];
+  answers[qIdx] = { picked: i, correct: i === q.a };
+  renderQ();
+}
+
+$("prev").onclick = () => { if (qIdx > 0) { qIdx--; renderQ(); } };
+$("next").onclick = () => {
+  if (qIdx < EXAMS[examIdx].questions.length - 1) { qIdx++; renderQ(); }
+  else showResult();
+};
+
+function showResult() {
+  const ex = EXAMS[examIdx];
+  const score = answers.filter(a => a && a.correct).length;
+  const pct = Math.round((score / ex.questions.length) * 100);
+  const pass = pct >= 65;
+  $("bar").style.width = "100%";
+  $("quiz").classList.add("hidden");
+  const review = ex.questions.map((q, i) => {
+    const a = answers[i];
+    return `<li><span class="tag ${a.correct?'ok':'no'}">${a.correct?'Correct':'Incorrect'}</span> ${i+1}. ${q.q}<br>Your answer: ${q.o[a.picked]}${a.correct?'':`<br>Correct answer: ${q.o[q.a]}`}</li>`;
+  }).join("");
+  $("result").innerHTML = `
+    <h2>${ex.title}: results</h2>
+    <div class="big">${score} / ${ex.questions.length}</div>
+    <p>${pct}%. ${pass ? "Above the 65% pass mark used in the real exam." : "Below the 65% pass mark used in the real exam. Review the explanations, then retake."}</p>
+    <div class="nav">
+      <button class="secondary" id="retake">Retake this exam</button>
+      <button class="primary" id="nextExam" ${examIdx===EXAMS.length-1?'disabled':''}>Next exam</button>
+    </div>
+    <h3>Review</h3>
+    <ol class="review">${review}</ol>`;
+  $("result").classList.remove("hidden");
+  $("retake").onclick = () => startExam(examIdx);
+  const ne = $("nextExam"); if (ne) ne.onclick = () => startExam(examIdx+1);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+renderButtons();
+startExam(0);
+</script>
+</body>
+</html>

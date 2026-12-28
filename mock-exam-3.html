@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Mock exam 3 (v3.9)</title><style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6474;
+    --brand: #0f4c5c;
+    --brand-2: #e36414;
+    --tint: #eef4f5;
+    --rule: #cfd8dc;
+    --ok: #1b7a4b;
+    --warn: #b23a2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.5;
+    margin: 0;
+  }
+  h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+  h2 {
+    color: var(--brand);
+    font-size: 17pt;
+    margin: 0 0 6pt 0;
+    padding-bottom: 4pt;
+    border-bottom: 2px solid var(--brand);
+  }
+  h3 { color: var(--ink); font-size: 12pt; margin: 14pt 0 4pt 0; }
+  p { margin: 0 0 7pt 0; }
+  ul, ol { margin: 0 0 8pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  .page-break { page-break-before: always; }
+  .avoid { page-break-inside: avoid; }
+
+  /* Cover */
+  .cover {
+    height: 250mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 14px solid var(--brand);
+    padding-top: 30mm;
+  }
+  .brand {
+    font-size: 40pt;
+    font-weight: 800;
+    letter-spacing: 6pt;
+    color: var(--brand);
+  }
+  .brand span { color: var(--brand-2); }
+  .cover h1.subhead {
+    font-size: 24pt;
+    margin: 10mm 0 6mm 0;
+    color: var(--ink);
+  }
+  .cover .meta { font-size: 11pt; color: var(--muted); }
+  .cover .weight {
+    display: inline-block;
+    margin-top: 8mm;
+    padding: 4pt 10pt;
+    background: var(--brand-2);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 3px;
+  }
+  .cover .foot { font-size: 9pt; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 6pt; }
+
+  /* Contents */
+  .toc li { margin-bottom: 4pt; }
+
+  /* Concept area labels */
+  .concept-label {
+    display: inline-block;
+    background: var(--brand);
+    color: #fff;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 1.2pt;
+    text-transform: uppercase;
+    padding: 2pt 7pt;
+    border-radius: 2px;
+    margin-bottom: 4pt;
+  }
+
+  /* Callouts */
+  .box {
+    border-left: 4px solid var(--brand);
+    background: var(--tint);
+    padding: 7pt 10pt;
+    margin: 8pt 0 10pt 0;
+    page-break-inside: avoid;
+  }
+  .box h4 { margin: 0 0 3pt 0; font-size: 10pt; color: var(--brand); text-transform: uppercase; letter-spacing: 0.8pt; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .example { border-left-color: var(--ok); background: #eef7f2; }
+  .example h4 { color: var(--ok); }
+  .trap { border-left-color: var(--warn); background: #fbefed; }
+  .trap h4 { color: var(--warn); }
+  .keyc { border-left-color: var(--brand-2); background: #fdf1e8; }
+  .keyc h4 { color: var(--brand-2); }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt 0; font-size: 9.5pt; }
+  th, td { border: 1px solid var(--rule); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--brand); color: #fff; font-weight: 700; }
+  tr { page-break-inside: avoid; }
+
+  .q { margin: 9pt 0 3pt 0; page-break-inside: avoid; }
+  .q-num { font-weight: 700; color: var(--brand); }
+  .opts { margin: 2pt 0 0 14pt; list-style: upper-alpha; }
+  .opts li { margin-bottom: 1pt; }
+  .answer-key td { font-size: 9.5pt; }
+  .small { font-size: 9pt; color: var(--muted); }
+  .checklist li { list-style: none; margin-left: -14pt; }
+  .checklist li::before { content: "\2610  "; font-size: 11pt; }
+  .lines { border-bottom: 1px solid var(--rule); height: 22pt; }
+@page{size:A4;margin:17mm 16mm 18mm;@bottom-left{content:"Mock exam 3 | BCS syllabus v3.9";font:8pt Arial,sans-serif;color:#666}@bottom-right{content:counter(page);font:8pt Arial,sans-serif;color:#666}}
+@page:first{@bottom-left{content:""}@bottom-right{content:""}} .cover{height:240mm} h2,h3,h4{break-after:avoid} .qq,tr{break-inside:avoid} .qq{margin-bottom:9pt} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{columns:2;column-gap:14mm}.row{display:flex;gap:7mm;align-items:center;break-inside:avoid;padding:4.2pt 0;border-bottom:1px solid var(--rule)}.row b{width:9mm;color:var(--brand)}.row i{font-style:normal;border:1px solid var(--muted);border-radius:50%;width:16pt;height:16pt;line-height:15pt;text-align:center;font-size:8.5pt}</style><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@media screen { body { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; } }</style>
+</head><body><section class="cover"><div><div class="brand">TELLEION<span>.</span></div></div><div><h1 class="subhead">Mock exam 3</h1><p class="meta">BCS Foundation Certificate in Data Protection<br>Aligned to syllabus v3.9 (March 2026), with UK law as amended by the Data (Use and Access) Act 2025.<br>Law checked 27 December 2026</p><span class="weight">40 questions | 60 minutes | pass mark 26</span></div><div class="foot">This is a practice resource written for revision. It is not an official BCS paper, and it is not legal advice. The BCS syllabus and the legislation take precedence.</div></section><section class="page-break"><h2>Instructions</h2><ul><li>You have <strong>60 minutes</strong>. Set a timer before you turn to question 1.</li><li>Work without notes. The real exam is closed book.</li><li>There are 40 questions, worth one mark each. Only one answer is correct for each question.</li><li>You need <strong>26 marks out of 40</strong> (65%) to pass.</li><li>No marks are taken away for a wrong answer, so answer every question.</li><li>Aim for 90 seconds a question. Mark hard ones and come back to them.</li></ul><p class="small">"ICO" means the UK regulator, now the Information Commission. "DUAA" means the Data (Use and Access) Act 2025. Article numbers refer to the UK GDPR unless stated.</p><h3>Answer sheet</h3><p>Name: ______________________________ &nbsp; Date: ________________ &nbsp; Score: ______ / 40</p><div class="sheet"><div class="row"><b>1</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>2</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>3</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>4</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>5</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>6</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>7</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>8</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>9</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>10</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>11</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>12</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>13</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>14</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>15</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>16</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>17</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>18</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>19</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>20</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>21</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>22</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>23</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>24</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>25</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>26</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>27</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>28</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>29</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>30</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>31</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>32</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>33</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>34</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>35</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>36</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>37</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>38</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>39</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="row"><b>40</b><i>A</i><i>B</i><i>C</i><i>D</i></div></div></section><section class="page-break"><h2>Questions</h2><div class="qq"><div class="q"><span class="q-num">1.</span> Which human rights provision is the foundation of the right to privacy in European and UK law?</div><ol class="opts"><li>Section 170 of the Data Protection Act 2018</li><li>Article 8 of the European Convention on Human Rights</li><li>Article 5 of the UK GDPR</li><li>Regulation 22 of PECR</li></ol></div><div class="qq"><div class="q"><span class="q-num">2.</span> Why are UK and EU data protection law moving apart?</div><ol class="opts"><li>The EU GDPR now applies only to public bodies</li><li>The UK has removed the data protection principles from its own law</li><li>The EU has repealed the GDPR</li><li>The UK can now change its own law, and the DUAA has done so</li></ol></div><div class="qq"><div class="q"><span class="q-num">3.</span> Which of these is personal data?</div><ol class="opts"><li>The registered number of a limited company at Companies House</li><li>A set of truly anonymous survey results</li><li>A car registration number that can be linked to its owner</li><li>The average age of a city's population</li></ol></div><div class="qq"><div class="q"><span class="q-num">4.</span> A paper filing cabinet holds staff records in alphabetical order. Does the UK GDPR apply to them?</div><ol class="opts"><li>Yes, because they form part of a filing system</li><li>Only if there are more than 250 records</li><li>Only if the records are later scanned</li><li>No, because the UK GDPR covers only computers</li></ol></div><div class="qq"><div class="q"><span class="q-num">5.</span> What does "relevant international law" add to UK data protection law?</div><ol class="opts"><li>Treaties replace the need for a lawful basis</li><li>Any foreign statute can act as a legal obligation</li><li>Listed international law can support certain processing</li><li>UK law gives way to EU law where they conflict</li></ol></div><div class="qq"><div class="q"><span class="q-num">6.</span> Which two ideas sit in the same principle under Article 5(1)(f)?</div><ol class="opts"><li>Accuracy and storage limitation</li><li>Purpose limitation and minimisation</li><li>Integrity and confidentiality</li><li>Fairness and accountability</li></ol></div><div class="qq"><div class="q"><span class="q-num">7.</span> A retailer hides in small print that it sells customer data. Its staff handle the data securely and keep it accurate. Which principle is breached?</div><ol class="opts"><li>Accuracy</li><li>Integrity and confidentiality</li><li>Storage limitation</li><li>Lawfulness, fairness and transparency</li></ol></div><div class="qq"><div class="q"><span class="q-num">8.</span> A company wants to use existing data for a new purpose. Which factor is relevant to whether it is compatible?</div><ol class="opts"><li>The number of staff who will see the data once it is reused</li><li>The age of the company's IT system</li><li>The profit the new purpose will produce</li><li>The link between the original purpose and the new one</li></ol></div><div class="qq"><div class="q"><span class="q-num">9.</span> Which purpose is on the list of recognised legitimate interests?</div><ol class="opts"><li>Direct marketing</li><li>Safeguarding a child</li><li>Transferring staff data within a company group</li><li>Improving a website's design</li></ol></div><div class="qq"><div class="q"><span class="q-num">10.</span> What is the correct order of the three parts of a legitimate interests assessment?</div><ol class="opts"><li>Necessity, consent, purpose</li><li>Risk, security, retention</li><li>Purpose, necessity, balancing</li><li>Consent, contract, balancing</li></ol></div><div class="qq"><div class="q"><span class="q-num">11.</span> A bank checks customers' identities because anti-money laundering law requires it. Which lawful basis applies?</div><ol class="opts"><li>Legal obligation</li><li>Vital interests</li><li>Consent</li><li>Public task</li></ol></div><div class="qq"><div class="q"><span class="q-num">12.</span> A counselling service wants to process clients' health data. Which statement is correct?</div><ol class="opts"><li>Health data may never be processed</li><li>It needs an Article 6 basis and an Article 9 condition</li><li>An Article 9 condition is enough, so no Article 6 basis is needed</li><li>An Article 6 basis alone is enough</li></ol></div><div class="qq"><div class="q"><span class="q-num">13.</span> Who is responsible for making sure that processing complies with the UK GDPR under Article 24?</div><ol class="opts"><li>The controller</li><li>The IT supplier</li><li>The data subject</li><li>The ICO</li></ol></div><div class="qq"><div class="q"><span class="q-num">14.</span> Which statement about DPIAs is incorrect?</div><ol class="opts"><li>A DPIA should be reviewed if the risk changes</li><li>A DPIA should be done before processing starts</li><li>A DPIA must be sent to the ICO in every case</li><li>A DPIA should consider ways to reduce risk</li></ol></div><div class="qq"><div class="q"><span class="q-num">15.</span> During a DPIA, whose advice must the controller seek if one has been appointed?</div><ol class="opts"><li>The Secretary of State's</li><li>The First-tier Tribunal's</li><li>The processor's insurer's</li><li>The Data Protection Officer's</li></ol></div><div class="qq"><div class="q"><span class="q-num">16.</span> What must a processor record under Article 30(2)?</div><ol class="opts"><li>Nothing, because only controllers have to keep records of processing</li><li>The categories of processing it carries out for each controller</li><li>The names of all the individuals in the data</li><li>The lawful basis chosen by every controller</li></ol></div><div class="qq"><div class="q"><span class="q-num">17.</span> A game for children aged 8 to 12 needs a privacy notice. What is the best approach?</div><ol class="opts"><li>Use the adult notice in a larger font</li><li>Rely on the app store to provide one</li><li>Give parents the notice and tell the children nothing</li><li>Use short, clear language and pictures that children understand</li></ol></div><div class="qq"><div class="q"><span class="q-num">18.</span> Which of these must a privacy notice contain?</div><ol class="opts"><li>The results of the latest security test</li><li>The purposes of the processing and the lawful basis</li><li>The full text of each contract with a data processor</li><li>The names of all staff with access</li></ol></div><div class="qq"><div class="q"><span class="q-num">19.</span> Which setting shows data protection by default?</div><ol class="opts"><li>Location tracking is on until switched off</li><li>All optional data fields are compulsory</li><li>A new user's profile is private unless they choose to share it</li><li>A new user's profile is public until they find the setting to hide it</li></ol></div><div class="qq"><div class="q"><span class="q-num">20.</span> After a risk review, a clinic wants to reduce the harm if a laptop is stolen. Which measure is most effective?</div><ol class="opts"><li>Asking patients for consent</li><li>Updating the privacy notice</li><li>Putting a label on the laptop</li><li>Encrypting the laptop</li></ol></div><div class="qq"><div class="q"><span class="q-num">21.</span> Which organisation must appoint a DPO?</div><ol class="opts"><li>A public authority such as a district council</li><li>A sole trader who repairs bicycles</li><li>A florist with five staff and a mailing list</li><li>Any company with a website</li></ol></div><div class="qq"><div class="q"><span class="q-num">22.</span> A company hires a cloud provider to host its customer database, on the company's instructions. Who is the controller?</div><ol class="opts"><li>Both, as joint controllers</li><li>The cloud provider</li><li>Neither, because the data is stored online</li><li>The company</li></ol></div><div class="qq"><div class="q"><span class="q-num">23.</span> A processor discovers a personal data breach. What must it do?</div><ol class="opts"><li>Tell the controller without undue delay</li><li>Tell the affected individuals directly</li><li>Tell the ICO within 72 hours and copy in the controller</li><li>Wait until the contract is next reviewed</li></ol></div><div class="qq"><div class="q"><span class="q-num">24.</span> Two joint controllers agree that one of them will deal with access requests. A person sends a request to the other. What is the position?</div><ol class="opts"><li>The person may exercise their rights against either controller</li><li>The person must apply to the ICO first</li><li>The request is invalid, because the agreement binds the person as well</li><li>The person must send the request to both</li></ol></div><div class="qq"><div class="q"><span class="q-num">25.</span> What is meant by an adequate or approved destination under UK law?</div><ol class="opts"><li>One whose law is identical to UK law</li><li>One where protection is not materially lower than in the UK</li><li>One that belongs to the Commonwealth or has a trade deal with the UK</li><li>One that has never had a data breach</li></ol></div><div class="qq"><div class="q"><span class="q-num">26.</span> A UK company sends payroll data to its processor in Ireland. What does UK law require for the transfer?</div><ol class="opts"><li>No extra safeguard, because EEA countries are treated as approved</li><li>An International Data Transfer Agreement and a transfer risk assessment</li><li>Approval from the Irish regulator</li><li>Explicit consent from each employee</li></ol></div><div class="qq"><div class="q"><span class="q-num">27.</span> A UK firm wants to use the UK Extension to the EU-US Data Privacy Framework. What should it check?</div><ol class="opts"><li>That the US recipient has an office in London</li><li>That the data is stored for less than a year</li><li>That the ICO has approved the individual contract</li><li>That the US recipient is certified to the scheme</li></ol></div><div class="qq"><div class="q"><span class="q-num">28.</span> A request is complex. By how long can the controller extend the normal time limit?</div><ol class="opts"><li>By up to six months</li><li>By up to two further months</li><li>It cannot be extended</li><li>By up to 20 working days</li></ol></div><div class="qq"><div class="q"><span class="q-num">29.</span> On which ground may a controller refuse a subject access request?</div><ol class="opts"><li>The data is stored in an old system</li><li>The person is a former customer</li><li>It is manifestly unfounded or excessive</li><li>The person did not give a reason</li></ol></div><div class="qq"><div class="q"><span class="q-num">30.</span> When is a decision based solely on automated processing?</div><ol class="opts"><li>Whenever the decision is made quickly</li><li>Only when artificial intelligence is used</li><li>Whenever a computer is used to store the data</li><li>When there is no meaningful human involvement in it</li></ol></div><div class="qq"><div class="q"><span class="q-num">31.</span> What is the main purpose of the Freedom of Information Act 2000?</div><ol class="opts"><li>To let public authorities see private company records</li><li>To give the public access to information held by public authorities</li><li>To protect journalists from legal action</li><li>To give people a copy of their own personal data</li></ol></div><div class="qq"><div class="q"><span class="q-num">32.</span> An exam board uses AI to flag possible cheating. Which safeguard matters most for students' rights?</div><ol class="opts"><li>A person reviews each flag and the student can respond</li><li>Students pay a fee to see the result</li><li>The tool runs only at night</li><li>The results are published so that all students can compare them</li></ol></div><div class="qq"><div class="q"><span class="q-num">33.</span> Which of these is a corrective power of a supervisory authority under Article 58(2) of the EU GDPR?</div><ol class="opts"><li>Approving binding corporate rules</li><li>Giving advice to parliament</li><li>Ordering a ban on processing</li><li>Carrying out a data protection audit</li></ol></div><div class="qq"><div class="q"><span class="q-num">34.</span> What is the difference between a warning and a reprimand?</div><ol class="opts"><li>A warning looks ahead and a reprimand looks back</li><li>A warning includes a fine and a reprimand does not</li><li>A warning is public and a reprimand is secret</li><li>There is no difference</li></ol></div><div class="qq"><div class="q"><span class="q-num">35.</span> An organisation disagrees with a penalty notice from the ICO. Where can it appeal?</div><ol class="opts"><li>The Department for Business and Trade</li><li>The First-tier Tribunal</li><li>The European Data Protection Board</li><li>The Court of Justice of the EU</li></ol></div><div class="qq"><div class="q"><span class="q-num">36.</span> Which breach is a controller most likely NOT to have to report to the ICO?</div><ol class="opts"><li>A lost, strongly encrypted USB stick, with the key safe and a backup held</li><li>A stolen paper file of patients' HIV results</li><li>An email listing customers' names and bank details, sent to the wrong company</li><li>A hacked database of children's addresses</li></ol></div><div class="qq"><div class="q"><span class="q-num">37.</span> What is the maximum penalty for breaking the data protection principles?</div><ol class="opts"><li>£17.5 million or 4% of worldwide turnover, whichever is lower</li><li>£500,000 for each person affected</li><li>£17.5 million or 4% of worldwide turnover, whichever is higher</li><li>£8.7 million or 2% of worldwide turnover, whichever is higher</li></ol></div><div class="qq"><div class="q"><span class="q-num">38.</span> An employee copies customer records without permission and sells them. What may they face personally?</div><ol class="opts"><li>Automatic disqualification from all employment</li><li>Prosecution under the Data Protection Act 2018</li><li>A penalty notice of 4% of their employer's turnover</li><li>No consequence, because only controllers can be liable</li></ol></div><div class="qq"><div class="q"><span class="q-num">39.</span> A company wants to use recorded, automated calls to sell solar panels. What does it need?</div><ol class="opts"><li>A legitimate interests assessment only</li><li>A check of the Telephone Preference Service only</li><li>Nothing, if it displays its number</li><li>Specific consent from the people it calls</li></ol></div><div class="qq"><div class="q"><span class="q-num">40.</span> Since February 2026, what is the maximum fine for sending unlawful marketing emails under PECR?</div><ol class="opts"><li>£1,000 for each message</li><li>£8.7 million or 2% of worldwide turnover, whichever is the lower</li><li>£17.5 million or 4% of worldwide turnover, whichever is higher</li><li>£500,000 in every case</li></ol></div></section></body></html>
